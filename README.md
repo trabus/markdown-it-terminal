@@ -14,25 +14,26 @@ __This library is not officially supported by markdown-it.__
 
 `markdown-it` provides a method for extending it with plugins.
 ```js
-var markdown = require('markdown-it');
+var markdown = require('markdown-it')();
 var terminal = require('markdown-it-terminal');
 
 markdown.use(terminal);
+console.log(markdown.render('# Hello, terminal!'));
 ```
 
 You can override the default options if you choose.
 ```js
 var styles   = require('ansi-styles');
-var markdown = require('markdown-it');
+var markdown = require('markdown-it')();
 var terminal = require('markdown-it-terminal');
 
 var options = {
   styleOptions: {
-    code: styles.green
+    codespan: styles.green
   }
 }
 markdown.use(terminal, options);
-// inline code now prints in green instead of the default yellow
+console.log(markdown.render('This `inline code` is green.'));
 ```
 
 ## Options
